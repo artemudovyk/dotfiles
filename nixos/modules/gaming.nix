@@ -16,14 +16,17 @@
       proton-ge-bin
       mangohud
     ];
-    package = pkgs.steam.override {
-      extraEnv = {
-        SDL_JOYSTICK_HIDAPI_XBOX = "0";
-      };
-    };
+    # package = pkgs.steam.override {
+    #   extraEnv = {
+    #     SDL_JOYSTICK_HIDAPI_XBOX = "0";
+    #   };
+    # };
   };
 
   programs.xwayland.enable = true;
+
+  # Enable the xpadneo driver module for Xbox Bluetooth controllers
+  # hardware.xpadneo.enable = true;
 
   # Unlock AMD OverDrive features in kernel (0xffffffff enables all controls)
   boot.kernelParams = [ "amdgpu.ppfeaturemask=0xffffffff" ];
