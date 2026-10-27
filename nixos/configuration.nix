@@ -140,8 +140,8 @@
   ];
 
   nix.settings = {
-    cores = 20;
-    max-jobs = 4;
+    cores = 10;
+    max-jobs = 2;
   };
 
   boot.extraModprobeConfig = ''
