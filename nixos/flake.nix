@@ -85,6 +85,7 @@
             ./modules/pipewire.nix
             ./modules/catppuccin.nix
             ./modules/obsidian.nix
+            ./modules/warpd.nix
 
             home-manager.nixosModules.home-manager
             {
