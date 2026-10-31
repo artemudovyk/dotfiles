@@ -17,6 +17,12 @@ return {
         autoload_configurations = true,
       },
     }
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "rust",
+      callback = function()
+        vim.keymap.set("n", "<leader>dd", ":RustLsp debug<CR>", { desc = "Debug nearest target in Rust" })
+      end,
+    })
 
     -- vim.g.rustaceanvim = function()
     --   -- Exact native path mappings managed by the Arch Linux package layout
