@@ -22,6 +22,7 @@
     gimp
     inkscape
     libnotify
+    btrfs-assistant
   ];
 
   # Let Home Manager install and manage itself
