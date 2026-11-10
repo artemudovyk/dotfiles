@@ -91,7 +91,7 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
+              home-manager.backupFileExtension = "backup-${toString inputs.self.lastModifiedDate}";
               home-manager.sharedModules = [
                 plasma-manager.homeModules.plasma-manager
                 sops-nix.homeManagerModules.sops
