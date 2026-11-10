@@ -3,6 +3,7 @@ spawn-at-startup "noctalia"
 spawn-at-startup "xwayland-satellite" "--scale" "1"
 // Enable DND by defualt in Noctalia
 spawn-at-startup "noctalia" "msg" "notification-dnd-set" "on"
+spawn-at-startup "warpd"
 
 workspace "1"
 workspace "2"
