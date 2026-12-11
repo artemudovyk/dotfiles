@@ -75,6 +75,9 @@
 
       home.packages = with pkgs; [
         pavucontrol
+        eden # switch 1 emulator
+        mgba # gameboy advanced emulator
+        azahar # 3ds emulator
       ];
 
       home.sessionVariables = {
