@@ -16,6 +16,7 @@
         fd # Fast file searching backend
         ripgrep # Content searching backend
         zoxide # Smart directory jumping integration
+        antigravity-cli
       ];
 
       programs.fzf = {
