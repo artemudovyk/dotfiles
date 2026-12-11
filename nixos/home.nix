@@ -23,6 +23,9 @@
     inkscape
     libnotify
     btrfs-assistant
+    btop
+    libreoffice
+    anki
   ];
 
   # Let Home Manager install and manage itself
