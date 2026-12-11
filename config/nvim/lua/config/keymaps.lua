@@ -7,7 +7,7 @@ vim.keymap.set("t", "<C-\\><C-\\>", "<C-\\><C-n>", { desc = "Quit terminal mode"
 
 vim.keymap.set("n", "grd", vim.lsp.buf.definition, { desc = "Go to LSP definition for a symbol under cursor" })
 
-vim.keymap.set("n", "<leader>dt", function()
+vim.keymap.set("n", "<leader>td", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostic" })
 

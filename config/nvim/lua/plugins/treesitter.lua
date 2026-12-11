@@ -2,47 +2,50 @@
 --   return {}
 -- end
 
--- TODO: change for treesitter to run conditionally on known languages https://github.com/folke/snacks.nvim/issues/2651
 -- on main branch, treesitter isn't started automatically
-vim.api.nvim_create_autocmd({ "Filetype" }, {
+vim.api.nvim_create_autocmd("FileType", {
   callback = function(event)
-    local ignored_fts = {
-      "snacks_dashboard",
-      "snacks_notif",
-      "snacks_input",
-      "oil",
-      "oil_preview",
-      "lazy",
-      "lazy_backdrop",
-      "opencode_terminal",
-      "prompt", -- bt: snacks_picker_input
-      "grapple",
-      "opencode_footer",
-    }
-
-    if vim.tbl_contains(ignored_fts, event.match) then
+    local ft = vim.bo[event.buf].filetype
+    local lang = vim.treesitter.language.get_lang(ft)
+    if not lang then
       return
     end
 
-    -- make sure nvim-treesitter is loaded
-    local ok, nvim_treesitter = pcall(require, "nvim-treesitter")
+    local function enable_ts()
+      if not vim.api.nvim_buf_is_valid(event.buf) then
+        return
+      end
+      if pcall(vim.treesitter.start, event.buf, lang) then
+        vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        if vim.api.nvim_get_current_buf() == event.buf then
+          vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        end
+      end
+    end
 
-    -- no nvim-treesitter, maybe fresh install
+    -- Already installed (including Neovim's bundled parsers): start immediately
+    local ok_add, has_parser = pcall(vim.treesitter.language.add, lang)
+    if ok_add and has_parser then
+      enable_ts()
+      return
+    end
+
+    -- Otherwise, only auto-install if nvim-treesitter supports this language
+    local ok, nvim_treesitter = pcall(require, "nvim-treesitter")
     if not ok then
       return
     end
 
-    local ft = vim.bo[event.buf].ft
-    local lang = vim.treesitter.language.get_lang(ft)
+    if not vim.tbl_contains(nvim_treesitter.get_available(), lang) then
+      return
+    end
+
     nvim_treesitter.install({ lang }):await(function(err)
       if err then
         vim.notify("Treesitter install error for ft: " .. ft .. " err: " .. err)
         return
       end
-
-      pcall(vim.treesitter.start, event.buf)
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+      vim.schedule(enable_ts)
     end)
   end,
 })
