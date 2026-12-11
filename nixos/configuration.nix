@@ -252,6 +252,16 @@
     enablePkexecWrapper = true;
   };
 
+  systemd.services.disable-acpi-wakeup = {
+    description = "Disable ACPI wakeup for AMD PCIe/USB controllers";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.bash}/bin/bash -c 'for dev in GPP0; do if grep -q \"$dev.*enabled\" /proc/acpi/wakeup; then echo $dev > /proc/acpi/wakeup; fi; done'";
+    };
+  };
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
