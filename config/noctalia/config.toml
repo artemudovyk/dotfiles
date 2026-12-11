@@ -10,7 +10,15 @@ enabled = true
 [bar.default]
 background_opacity = 0.34999999217689037
 center = [ "active_window" ]
-end = [ "tray", "network", "bluetooth", "volume", "battery", "keyboard_layout", "clock", "session" ]
+end = [ 
+  "tray", 
+  "network", 
+  "bluetooth", 
+  "volume", 
+  "battery", 
+  "keyboard_layout", 
+  "clock"
+]
 margin_ends = 0
 scale = 1.0
 thickness = 20
@@ -175,3 +183,7 @@ drawer = false
 [widget.taskbar]
 group_by_workspace = true
 hide_empty_workspaces = true
+
+[widget.keyboard_layout]
+capsule = false
+show_glyph = false

@@ -160,6 +160,7 @@ binds {
   Mod+Slash { show-hotkey-overlay; }
   Mod+Shift+Slash    hotkey-overlay-title="Search niri actions" { spawn "walker" "--height" "980" "--width" "980" "--provider" "niriactions"; }
   Mod+O repeat=false hotkey-overlay-title="Toggle overview (4-finger swipe)" { toggle-overview; }
+  Mod+Backspace  hotkey-overlay-title="Niri Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
 
   // System
   // Mod+Alt+L        hotkey-overlay-title="Lock screen" { spawn "swaylock"; }
