@@ -3,7 +3,7 @@ spawn-at-startup "noctalia"
 spawn-at-startup "xwayland-satellite" "--scale" "1"
 // Enable DND by defualt in Noctalia
 spawn-at-startup "noctalia" "msg" "notification-dnd-set" "on"
-spawn-at-startup "warpd"
+// spawn-at-startup "warpd"
 
 workspace "1"
 workspace "2"
@@ -340,6 +340,25 @@ binds {
   Mod+Shift+N { spawn "warpd" "--grid"; }
   // Activates letter-hint overlay (like Vimium for the whole desktop)
   Mod+Shift+O { spawn "warpd" "--hint"; }
+
+  // 1. Directional H/J/K/L narrowing (replaces `warpd --normal`)
+  Mod+Alt+M hotkey-overlay-title="Pointer Split (HJKL)" {
+      spawn "wl-kbptr" "-o" "modes=split";
+  }
+
+  // 2. Grid-based snapping + fine bisect (replaces `warpd --grid`)
+  Mod+Alt+N hotkey-overlay-title="Pointer Grid" {
+      spawn "wl-kbptr" "-o" "modes=tile,bisect";
+  }
+
+  // 3. Direct 2-3 letter hint jump + click (replaces `warpd --hint`)
+  Mod+Alt+O hotkey-overlay-title="Pointer Hint (Auto-detect)" {
+      spawn "wl-kbptr" "-o" "modes=floating,click" "-o" "mode_floating.source=detect";
+  }
+  // Mod+Shift+O hotkey-overlay-title="Pointer Hint (Quick Click)" {
+  //     spawn "wl-kbptr" "-o" "modes=tile,click";
+  // }
+
   // Noctalia v5 IPC commands
   XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
   XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }

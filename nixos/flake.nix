@@ -88,6 +88,7 @@
             ./modules/catppuccin.nix
             ./modules/obsidian.nix
             ./modules/warpd.nix
+            ./modules/wl-kbptr.nix
 
             home-manager.nixosModules.home-manager
             {
