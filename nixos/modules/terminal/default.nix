@@ -27,7 +27,7 @@
       programs.carapace = {
         enable = true;
         enableFishIntegration = true;
-        ignoreCase = true;
+        environment.CARAPACE_MATCH = true;
       };
     }
   ];
