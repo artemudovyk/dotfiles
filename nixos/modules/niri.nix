@@ -87,7 +87,6 @@ in
         toggleDisplay
 
         playerctl
-        brightnessctl
         calc
         grim # Wayland screenshot utility
         slurp # Region selection tool

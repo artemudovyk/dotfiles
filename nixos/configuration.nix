@@ -116,6 +116,7 @@
       "lpadmin" # Grants CUPS administration rights
       "scanner" # Required for document scanning
       "lp" # Required for printing access
+      "i2c" # To communicate with external monitors and control brightness
     ];
     shell = pkgs.fish;
   };
@@ -137,6 +138,7 @@
   environment.systemPackages = with pkgs; [
     git
     keyd
+    ddcutil
   ];
 
   nix.settings = {
@@ -261,6 +263,9 @@
       ExecStart = "${pkgs.bash}/bin/bash -c 'for dev in GPP0; do if grep -q \"$dev.*enabled\" /proc/acpi/wakeup; then echo $dev > /proc/acpi/wakeup; fi; done'";
     };
   };
+
+  # Loads the i2c-dev kernel module and sets up /dev/i2c-* udev rules
+  hardware.i2c.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

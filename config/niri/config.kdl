@@ -208,9 +208,6 @@ binds {
   Shift+XF86AudioPrev allow-when-locked=true { spawn "playerctl" "position" "10-"; }
   Shift+XF86AudioNext allow-when-locked=true { spawn "playerctl" "position" "10+"; }
 
-  XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
-  XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
-
   // Launcher
   Mod+Space  hotkey-overlay-title="Launcher" { spawn "walker"; }
   Mod+Shift+Space  hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
@@ -339,4 +336,7 @@ binds {
   Mod+Shift+N { spawn "warpd" "--grid"; }
   // Activates letter-hint overlay (like Vimium for the whole desktop)
   Mod+Shift+O { spawn "warpd" "--hint"; }
+  // Noctalia v5 IPC commands
+  XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+  XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 }

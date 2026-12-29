@@ -187,3 +187,10 @@ hide_empty_workspaces = true
 [widget.keyboard_layout]
 capsule = false
 show_glyph = false
+
+[brightness]
+enable_ddcutil = true
+minimum_brightness = 0.05
+
+[brightness.monitor."DP-3"]
+backend = "ddcutil"
