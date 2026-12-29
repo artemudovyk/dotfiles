@@ -16,7 +16,7 @@
         fd # Fast file searching backend
         ripgrep # Content searching backend
         zoxide # Smart directory jumping integration
-        antigravity-cli
+        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
       ];
 
       programs.fzf = {

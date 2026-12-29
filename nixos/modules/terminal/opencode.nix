@@ -1,10 +1,15 @@
-{ ... }:
+{
+  inputs,
+  pkgs,
+  ...
+}:
 
 {
   home-manager.sharedModules = [
     ({ config, ... }: {
       programs.opencode = {
         enable = true;
+        package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
         settings = {
           default_agent = "ask";
           agent = {
