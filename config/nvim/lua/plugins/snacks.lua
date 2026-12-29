@@ -423,11 +423,11 @@ return {
       desc = "Goto Implementation",
     },
     {
-      "<leader>gy",
+      "<leader>gt",
       function()
         Snacks.picker.lsp_type_definitions()
       end,
-      desc = "Goto T[y]pe Definition",
+      desc = "Goto Type Definition",
     },
     {
       "<leader>ss",
