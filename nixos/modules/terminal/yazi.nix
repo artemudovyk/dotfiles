@@ -41,6 +41,8 @@
         p7zip # Archive previews (.zip, .7z, .tar)
         jq # JSON formatting in previews
         poppler # PDF previews
+        mediainfo
+        exiftool
       ];
       # -- HM
     })
